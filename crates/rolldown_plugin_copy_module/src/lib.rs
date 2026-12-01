@@ -130,6 +130,11 @@ impl Plugin for CopyModulePlugin {
     Some(PluginHookMeta { order: Some(PluginOrder::Pre) })
   }
 
+  /// Copy-module placeholders survive minification.
+  fn render_chunk_accepts_optimized_code(&self) -> bool {
+    true
+  }
+
   async fn render_chunk(
     &self,
     ctx: &PluginContext,
